@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Poline Marinho – Portfolio</title>
+  <style>
+    :root{
+      --bg:#050505;
+      --card:#0d0d0d;
+      --muted:#c7c7c7;
+      --accent:#cc6633;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;
+      background:var(--bg);color:var(--muted);-webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    nav{
+      display:flex;justify-content:center;gap:28px;
+      position:fixed;top:0;left:0;right:0;height:64px;
+      background:rgba(10,10,10,0.6);backdrop-filter:blur(6px);
+      align-items:center;z-index:60;padding:0 16px;
+    }
+    nav a{color:var(--accent);margin:0 10px;text-decoration:none;font-weight:600}
+    .lang-switch{margin-left:28px;display:flex;gap:10px}
+    .lang-switch a{color:var(--muted);cursor:pointer;text-decoration:none}
+
+    header{padding:96px 16px 40px;text-align:center}
+    header h1{font-size:40px;color:#fff;margin:0 0 8px}
+    .tagline{color:var(--muted);margin-bottom:12px;font-weight:600}
+    .intro{max-width:860px;margin:0 auto;color:var(--muted);line-height:1.6}
+
+    .about{max-width:900px;margin:28px auto 40px;padding:24px;border-radius:12px;background:var(--card);box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+    .about h2{color:var(--accent);margin-top:0}
+    .about p{margin:0 0 12px;color:var(--muted);}
+
+    .projects{max-width:1100px;margin:40px auto;padding:24px}
+    .projects h2{text-align:center;color:var(--accent);margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+
+    /* square cards */
+    .card{
+      background:var(--card);border-radius:14px;padding:18px;display:block;text-decoration:none;color:inherit;
+      position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.6);transition:transform .25s,box-shadow .25s;
+      min-height:320px;display:flex;flex-direction:column;
+    }
+    .card:focus,.card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,0.7)}
+    .card .square{
+      width:100%;padding-top:100%;background:var(--glass);border-radius:10px;position:relative;margin-bottom:12px;overflow:hidden;
+    }
+    .card .square img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .card h3{margin:8px 0 8px;color:#fff;font-size:18px}
+    .card p{margin:0;color:var(--muted);line-height:1.45}
+    .card .meta{position:absolute;right:12px;top:12px;background:rgba(0,0,0,0.25);padding:6px 10px;border-radius:8px;color:var(--muted);font-size:13px}
+
+    /* project detail sections */
+    .detail{max-width:900px;margin:28px auto;padding:22px;border-radius:12px;background:var(--card);box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+    .detail h3{color:var(--accent);margin-top:0}
+    .detail .sub{color:var(--muted);margin-bottom:12px}
+    .cols{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    .box{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px}
+    .detail ul{margin:8px 0 0 18px;color:var(--muted)}
+
+    footer{max-width:900px;margin:48px auto 120px;text-align:center;color:var(--muted)}
+
+    .whatsapp{position:fixed;right:20px;bottom:20px;background:#25d366;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,0.6);z-index:70}
+    .whatsapp img{width:28px;height:28px}
+
+    @media(max-width:820px){.cols{grid-template-columns:1fr}.card{min-height:260px}}
+
+    /* hide details by default; :target will show the matching section */
+    .detail{display:none}
+    :target.detail{display:block;animation:fade .28s ease-out}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+    /* small helper link to close detail */
+    .close-detail{display:inline-block;margin-top:12px;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+    /* small responsive tweaks */
+    @media(max-width:560px){header h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#about" id="nav-about">About</a>
+    <a href="#projects" id="nav-projects">Projects</a>
+    <a href="#contact" id="nav-contact">Contact</a>
+
+    <span class="lang-switch" aria-hidden="false">
+      <a id="lang-en">EN</a>
+      <a id="lang-pt">PT</a>
+      <a id="lang-es">ES</a>
+    </span>
+  </nav>
+
+  <header>
+    <h1 id="hero-name">Poline Marinho</h1>
+    <div class="tagline" id="hero-tag">44 Countries &nbsp;|&nbsp; 19M Customers &nbsp;|&nbsp; ENG • PT • ESP</div>
+    <p class="intro" id="hero-intro">Solid experience in digital products and a background as a Scrum Master. Specialist in backlog, prioritization, and aligning deliveries with business goals, working with stakeholders, dev teams, UX/UI, and QA. Skilled in analyzing product and team metrics. Recognized for clear communication, business vision, servant leadership, and results focus. Experience with multicultural environments and people from 40+ countries. Background includes the largest healthcare cooperative, serving 19M customers. Fluent in English, Portuguese, and Spanish. Open to travel and relocation.</p>
+  </header>
+
+  <section id="about" class="about">
+    <h2 id="about-title">About Me</h2>
+    <p id="about-p1">Strong experience in digital products, product strategy and delivery. I work to connect business goals to execution, prioritizing measurable outcomes and user value. I lead cross-functional teams, build alignment with stakeholders and create predictable delivery cadences.</p>
+    <p id="about-p2">My background includes consulting and in-house roles in healthcare, retail and SaaS environments. I bring empathy, clear communication and a bias for action to every team I work with.</p>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2 id="projects-title">Highlighted Projects</h2>
+    <div class="grid">
+      <!-- Card 1 -->
+      <a class="card" href="#project-cx" id="card-cx" aria-labelledby="card-cx-title">
+        <div class="square">
+          <!-- inline SVG illustration (digital-realistic style) -->
+          <img alt="Customer Experience illustration" src='data:image/svg+xml;utf8,
+            <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+              <rect width="100%" height="100%" fill="%230b0b0b"/>
+              <g transform="translate(120,120) scale(0.8)">
+                <rect x="60" y="60" rx="18" ry="18" width="960" height="720" fill="%23f8efe6" opacity="0.06"/>
+                <circle cx="360" cy="300" r="180" fill="%23e6c9b3" opacity="0.16"/>
+                <path d="M180 720 q200 -260 360 -120 q160 140 360 -80" stroke="%23cc6633" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>
+                <g transform="translate(480,160)">
+                  <rect x="-140" y="-60" rx="12" ry="12" width="320" height="120" fill="%23fff" opacity="0.06"/>
+                  <rect x="-120" y="-24" width="280" height="8" rx="4" fill="%23fff" opacity="0.12"/>
+                  <rect x="-120" y="8" width="160" height="8" rx="4" fill="%23fff" opacity="0.12"/>
+                </g>
+                <text x="80" y="620" fill="%23fff" font-size="42" font-family="Arial" opacity="0.85">Customer-first flows</text>
+              </g>
+            </svg>'/>
+        </div>
+        <div class="meta" id="meta-cx">PMCreator • 2023</div>
+        <h3 id="card-cx-title">Customer Experience Improvement</h3>
+        <p id="card-cx-desc">Redesigned user journeys and product flows, improving customer satisfaction and adoption across digital channels.</p>
+      </a>
+
+      <!-- Card 2 -->
+      <a class="card" href="#project-delivery" id="card-delivery">
+        <div class="square">
+          <img alt="Delivery illustration" src='data:image/svg+xml;utf8,
+            <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+              <rect width="100%" height="100%" fill="%230b0b0b"/>
+              <g transform="translate(120,120) scale(0.8)">
+                <rect x="40" y="60" rx="18" ry="18" width="960" height="720" fill="%23dfe9f2" opacity="0.04"/>
+                <path d="M120 560 L360 240 L760 360 L980 120" stroke="%23cc6633" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>
+                <rect x="120" y="600" rx="10" ry="10" width="200" height="120" fill="%23fff" opacity="0.04"/>
+                <rect x="380" y="640" rx="10" ry="10" width="420" height="80" fill="%23fff" opacity="0.04"/>
+                <text x="110" y="520" fill="%23fff" font-size="40" font-family="Arial" opacity="0.85">Flow & metrics</text>
+              </g>
+            </svg>'/>
+        </div>
+        <div class="meta" id="meta-delivery">PMCreator • 2022</div>
+        <h3 id="card-delivery-title">Delivery Predictability Framework</h3>
+        <p id="card-delivery-desc">Implemented metrics and routines that increased predictability, reduced lead time and improved team engagement.</p>
+      </a>
+
+      <!-- Card 3 -->
+      <a class="card" href="#project-comm" id="card-comm">
+        <div class="square">
+          <img alt="Communication illustration" src='data:image/svg+xml;utf8,
+            <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+              <rect width="100%" height="100%" fill="%230b0b0b"/>
+              <g transform="translate(120,120) scale(0.8)">
+                <rect x="80" y="60" rx="16" ry="16" width="880" height="640" fill="%23efe6f0" opacity="0.04"/>
+                <path d="M160 240 q160 -120 320 0 q160 120 320 0" stroke="%23cc6633" stroke-width="14" fill="none" opacity="0.16"/>
+                <circle cx="360" cy="380" r="58" fill="%23fff" opacity="0.04"/>
+                <text x="100" y="520" fill="%23fff" font-size="36" font-family="Arial" opacity="0.9">Aligned comms</text>
+              </g>
+            </svg>'/>
+        </div>
+        <div class="meta" id="meta-comm">PMCreator • 2022</div>
+        <h3 id="card-comm-title">Product Communication Structure</h3>
+        <p id="card-comm-desc">Built scalable communication patterns for stakeholders and teams to align roadmaps, decisions and delivery.</p>
+      </a>
+
+      <!-- Card 4 -->
+      <a class="card" href="#project-agile" id="card-agile">
+        <div class="square">
+          <img alt="Agile illustration" src='data:image/svg+xml;utf8,
+            <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+              <rect width="100%" height="100%" fill="%230b0b0b"/>
+              <g transform="translate(120,120) scale(0.8)">
+                <rect x="60" y="40" rx="18" ry="18" width="960" height="720" fill="%23e6f6ea" opacity="0.03"/>
+                <path d="M160 440 c160 -240 360 -160 560 -40" stroke="%23cc6633" stroke-width="16" fill="none" opacity="0.18"/>
+                <g transform="translate(420,280)">
+                  <rect x="-120" y="-60" width="240" height="120" rx="12" fill="%23fff" opacity="0.04"/>
+                </g>
+                <text x="120" y="560" fill="%23fff" font-size="42" font-family="Arial" opacity="0.85">Agile at scale</text>
+              </g>
+            </svg>'/>
+        </div>
+        <div class="meta" id="meta-agile">Unimed • 2021</div>
+        <h3 id="card-agile-title">Agile Transformation Support</h3>
+        <p id="card-agile-desc">Supported agile adoption with workshops, coaching and governance, increasing team maturity and predictability.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Project detail sections (hidden until target) -->
+  <section id="project-cx" class="detail" aria-labelledby="detail-cx-title">
+    <h3 id="detail-cx-title">Customer Experience Improvement</h3>
+    <div class="sub" id="detail-cx-sub">PMCreator — product & CX redesign</div>
+    <div class="cols">
+      <div>
+        <p id="detail-cx-context"><strong>Context</strong><br>A consultancy engagement to improve digital customer journeys for a client with a broad user base. The product had low adoption on key flows and inconsistent satisfaction scores.</p>
+        <p id="detail-cx-challenge"><strong>Challenge</strong><br>Fragmented journeys, unclear prioritization and low visibility of impact on business metrics.</p>
+        <p id="detail-cx-role"><strong>My role</strong><br>Led discovery, stakeholder alignment and backlog prioritization. Defined acceptance criteria and success metrics.</p>
+        <p id="detail-cx-outcome"><strong>Outcome</strong><br>Redesigned flows that increased customer satisfaction by approximately <strong>25%</strong> and improved feature adoption across channels.</p>
+        <a class="close-detail" href="#projects">Close project</a>
+      </div>
+      <aside class="box">
+        <p><strong>Actions</strong></p>
+        <ul id="detail-cx-actions">
+          <li>Quantitative & qualitative research</li>
+          <li>Journey mapping and prioritization workshops</li>
+          <li>Iterative delivery with continuous measurement</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="project-delivery" class="detail">
+    <h3 id="detail-delivery-title">Delivery Predictability Framework</h3>
+    <div class="sub" id="detail-delivery-sub">PMCreator — delivery metrics & routines</div>
+    <div class="cols">
+      <div>
+        <p id="detail-delivery-context"><strong>Context</strong><br>Multiple squads with mixed practices and limited predictability affecting roadmap confidence.</p>
+        <p id="detail-delivery-challenge"><strong>Challenge</strong><br>Lack of consistent metrics, unstable WIP and varying cadences between teams.</p>
+        <p id="detail-delivery-role"><strong>My role</strong><br>Designed flow metrics dashboard, set WIP limits, and established refinement and planning routines.</p>
+        <p id="detail-delivery-outcome"><strong>Outcome</strong><br>Increased predictability, reduced lead time (~20%) and better cross-team coordination.</p>
+        <a class="close-detail" href="#projects">Close project</a>
+      </div>
+      <aside class="box">
+        <p><strong>Actions</strong></p>
+        <ul id="detail-delivery-actions">
+          <li>Defined Lead Time / Cycle Time monitoring</li>
+          <li>Introduced cadence and WIP policies</li>
+          <li>Training for teams and stakeholders</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="project-comm" class="detail">
+    <h3 id="detail-comm-title">Product Communication Structure</h3>
+    <div class="sub" id="detail-comm-sub">PMCreator — alignment & governance</div>
+    <div class="cols">
+      <div>
+        <p id="detail-comm-context"><strong>Context</strong><br>Clients and internal teams were misaligned on priorities and scope which caused rework and delays.</p>
+        <p id="detail-comm-challenge"><strong>Challenge</strong><br>Information silos and unclear decision rights.</p>
+        <p id="detail-comm-role"><strong>My role</strong><br>Created communication templates, RACI patterns and cross-team rituals to improve transparency.</p>
+        <p id="detail-comm-outcome"><strong>Outcome</strong><br>Faster decisions, fewer escalations and clearer roadmaps across stakeholders.</p>
+        <a class="close-detail" href="#projects">Close project</a>
+      </div>
+      <aside class="box">
+        <p><strong>Actions</strong></p>
+        <ul id="detail-comm-actions">
+          <li>Templates for roadmap reviews and decision logs</li>
+          <li>Stakeholder mapping and weekly syncs</li>
+          <li>Shared dashboards for visibility</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="project-agile" class="detail">
+    <h3 id="detail-agile-title">Agile Transformation Support</h3>
+    <div class="sub" id="detail-agile-sub">Unimed — agile maturity program</div>
+    <div class="cols">
+      <div>
+        <p id="detail-agile-context"><strong>Context</strong><br>Part of a program to increase agile maturity across product and delivery teams in a large healthcare cooperative.</p>
+        <p id="detail-agile-challenge"><strong>Challenge</strong><br>Resistance to change, distributed teams and legacy processes.</p>
+        <p id="detail-agile-role"><strong>My role</strong><br>Delivered workshops, coaching and tailored playbooks to embed new practices.</p>
+        <p id="detail-agile-outcome"><strong>Outcome</strong><br>Higher engagement, improved predictability and better collaboration between business and tech.</p>
+        <a class="close-detail" href="#projects">Close project</a>
+      </div>
+      <aside class="box">
+        <p><strong>Actions</strong></p>
+        <ul id="detail-agile-actions">
+          <li>Training programs and hands-on workshops</li>
+          <li>Coaching for Product Owners and Scrum Masters</li>
+          <li>Governance recommendations for scaling</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="contact" class="detail">
+    <h3 id="contact-title">Contact</h3>
+    <div class="cols">
+      <div>
+        <p class="sub">Email</p>
+        <p id="contact-email">polinepmc@gmail.com</p>
+        <p class="sub">Phone</p>
+        <p id="contact-phone">+55 51 98489 3328</p>
+      </div>
+      <aside class="box">
+        <form action="https://formsubmit.co/polinepmc@gmail.com" method="POST">
+          <label style="display:block;margin-bottom:6px;color:var(--muted)" id="label-name">Name</label>
+          <input name="name" required style="width:100%;padding:10px;border-radius:8px;border:none;background:#0b0b0b;color:var(--muted);margin-bottom:8px" />
+          <label style="display:block;margin-bottom:6px;color:var(--muted)" id="label-email">Email</label>
+          <input name="email" type="email" required style="width:100%;padding:10px;border-radius:8px;border:none;background:#0b0b0b;color:var(--muted);margin-bottom:8px" />
+          <label style="display:block;margin-bottom:6px;color:var(--muted)" id="label-message">Message</label>
+          <textarea name="message" rows="4" required style="width:100%;padding:10px;border-radius:8px;border:none;background:#0b0b0b;color:var(--muted);margin-bottom:8px"></textarea>
+          <button type="submit" style="background:var(--accent);border:none;padding:10px 14px;border-radius:8px;color:#fff;cursor:pointer" id="label-send">Send</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <footer>© 2025 Poline Marinho — All Rights Reserved</footer>
+
+  <a class="whatsapp" href="https://wa.me/5515984893328" target="_blank" aria-label="WhatsApp">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="whatsapp"/>
+  </a>
+
+  <script>
+    (function(){
+      const translations = {
+        en: {
+          navAbout: 'About', navProjects: 'Projects', navContact: 'Contact',
+          heroName: 'Poline Marinho', heroTag: '44 Countries | 19M Customers | ENG • PT • ESP',
+          heroIntro: 'Solid experience in digital products / projects and a background as a Scrum Master. Specialist in backlog, prioritization, and aligning deliveries with business goals, working with stakeholders, dev teams, UX/UI, and QA. Skilled in analyzing product and team metrics. Recognized for clear communication, business vision, servant leadership, and results focus. Experience with multicultural environments and people from 40+ countries. Background includes the largest healthcare cooperative, serving 19M customers. Fluent in English, Portuguese, and Spanish. Open to travel and relocation.',
+          aboutTitle: 'About Me', aboutP1: 'Strong experience in digital products, product strategy and delivery. I work to connect business goals to execution, prioritizing measurable outcomes and user value. I lead cross-functional teams, build alignment with stakeholders and create predictable delivery cadences.', aboutP2: 'My background includes consulting and in-house roles in healthcare, retail and SaaS environments. I bring empathy, clear communication and a bias for action to every team I work with.',
+          projectsTitle: 'Highlighted Projects',
+          cardCxTitle: 'Customer Experience Improvement', cardCxDesc: 'Redesigned user journeys and product flows, improving customer satisfaction and adoption across digital channels.',
+          cardDeliveryTitle: 'Delivery Predictability Framework', cardDeliveryDesc: 'Implemented metrics and routines that increased predictability, reduced lead time and improved team engagement.',
+          cardCommTitle: 'Product Communication Structure', cardCommDesc: 'Built scalable communication patterns for stakeholders and teams to align roadmaps, decisions and delivery.',
+          cardAgileTitle: 'Agile Transformation Support', cardAgileDesc: 'Supported agile adoption with workshops, coaching and governance, increasing team maturity and predictability.',
+          // detail translations (full)
+          detailCxSub: 'PMCreator — product & CX redesign',
+          detailCxContext: 'A consultancy engagement to improve digital customer journeys for a client with a broad user base. The product had low adoption on key flows and inconsistent satisfaction scores.',
+          detailCxChallenge: 'Fragmented journeys, unclear prioritization and low visibility of impact on business metrics.',
+          detailCxRole: 'Led discovery, stakeholder alignment and backlog prioritization. Defined acceptance criteria and success metrics.',
+          detailCxOutcome: 'Redesigned flows that increased customer satisfaction by approximately 25% and improved feature adoption across channels.',
+          detailDeliverySub: 'PMCreator — delivery metrics & routines',
+          detailDeliveryContext: 'Multiple squads with mixed practices and limited predictability affecting roadmap confidence.',
+          detailDeliveryChallenge: 'Lack of consistent metrics, unstable WIP and varying cadences between teams.',
+          detailDeliveryRole: 'Designed flow metrics dashboard, set WIP limits, and established refinement and planning routines.',
+          detailDeliveryOutcome: 'Increased predictability, reduced lead time (~20%) and better cross-team coordination.',
+          detailCommSub: 'PMCreator — alignment & governance',
+          detailCommContext: 'Clients and internal teams were misaligned on priorities and scope which caused rework and delays.',
+          detailCommChallenge: 'Information silos and unclear decision rights.',
+          detailCommRole: 'Created communication templates, RACI patterns and cross-team rituals to improve transparency.',
+          detailCommOutcome: 'Faster decisions, fewer escalations and clearer roadmaps across stakeholders.',
+          detailAgileSub: 'Unimed — agile maturity program',
+          detailAgileContext: 'Part of a program to increase agile maturity across product and delivery teams in a large healthcare cooperative.',
+          detailAgileChallenge: 'Resistance to change, distributed teams and legacy processes.',
+          detailAgileRole: 'Delivered workshops, coaching and tailored playbooks to embed new practices.',
+          detailAgileOutcome: 'Higher engagement, improved predictability and better collaboration between business and tech.',
+          contactTitle: 'Contact', labelName: 'Name', labelEmail: 'Email', labelMessage: 'Message', labelSend: 'Send'
+        },
+        pt: {
+          navAbout: 'Sobre', navProjects: 'Projetos', navContact: 'Contato',
+          heroName: 'Poline Marinho', heroTag: '44 Países | 19M de Clientes | ENG • PT • ESP',
+          heroIntro: 'Experiência sólida em produtos / projetos digitais e background como Scrum Master. Especialista em gestão de backlog, priorização e alinhamento de entregas com objetivos de negócio, trabalhando com stakeholders, times de desenvolvimento, UX/UI e QA. Hábil em análise de métricas de produto e time. Reconhecida por comunicação clara, visão de negócio, liderança servidora e foco em resultados. Atuação multicultural com pessoas de 40+ países. Histórico inclui atuação no maior sistema cooperativo de saúde, atendendo 19M de clientes. Fluente em Inglês, Português e Espanhol. Disponível para viagens e mudanças.',
+          aboutTitle: 'Sobre Mim', aboutP1: 'Ampla experiência em produtos digitais, estratégia de produto e entrega. Conecto objetivos de negócio com execução, priorizando resultados mensuráveis e valor ao usuário. Lidero equipes cross-functional, alinho stakeholders e crio cadências de entrega previsíveis.', aboutP2: 'Experiência em consultoria e posições internas nos setores de saúde, varejo e SaaS. Trago empatia, comunicação clara e foco na ação para os times com quem trabalho.',
+          projectsTitle: 'Projetos em Destaque',
+          cardCxTitle: 'Melhoria de Experiência do Cliente', cardCxDesc: 'Redesenhei jornadas e fluxos do usuário, melhorando satisfação e adoção nas plataformas digitais.',
+          cardDeliveryTitle: 'Framework de Previsibilidade de Entrega', cardDeliveryDesc: 'Implementei métricas e rotinas que aumentaram previsibilidade, reduziram lead time e melhoraram engajamento do time.',
+          cardCommTitle: 'Estrutura de Comunicação de Produto', cardCommDesc: 'Construí padrões de comunicação escaláveis para alinhar roadmaps, decisões e entregas entre times e stakeholders.',
+          cardAgileTitle: 'Suporte à Transformação Ágil', cardAgileDesc: 'Apoiei a adoção ágil com workshops, coaching e governança, aumentando maturidade e previsibilidade.',
+          // details
+          detailCxSub: 'PMCreator — produto & redesign de CX',
+          detailCxContext: 'Projeto de consultoria para otimizar jornadas digitais de clientes. O produto apresentava baixa adoção em fluxos-chave e scores de satisfação inconsistentes.',
+          detailCxChallenge: 'Jornadas fragmentadas, priorização pouco clara e baixa visibilidade do impacto nos indicadores do negócio.',
+          detailCxRole: 'Conduzi discovery, alinhamento de stakeholders e priorização do backlog. Defini critérios de aceite e métricas de sucesso.',
+          detailCxOutcome: 'Redesenhos de fluxo que aumentaram a satisfação do cliente em ~25% e melhoraram a adoção de funcionalidades.',
+          detailDeliverySub: 'PMCreator — métricas de fluxo & rotinas',
+          detailDeliveryContext: 'Várias squads com práticas mistas e previsibilidade limitada que impactavam a confiança no roadmap.',
+          detailDeliveryChallenge: 'Falta de métricas consistentes, WIP instável e cadências variadas entre times.',
+          detailDeliveryRole: 'Projetei dashboards de fluxo, estabeleci limites de WIP e rotinas de refinement e planejamento.',
+          detailDeliveryOutcome: 'Aumento da previsibilidade, redução do lead time (~20%) e melhor coordenação entre times.',
+          detailCommSub: 'PMCreator — alinhamento & governança',
+          detailCommContext: 'Clientes e times internos desalinhados sobre prioridades e escopo, ocasionando retrabalho e atrasos.',
+          detailCommChallenge: 'Silos de informação e direitos de decisão pouco claros.',
+          detailCommRole: 'Criei templates de comunicação, padrões RACI e rituais cross-team para melhorar transparência.',
+          detailCommOutcome: 'Decisões mais rápidas, menos escalonamentos e roadmaps mais claros entre stakeholders.',
+          detailAgileSub: 'Unimed — programa de maturidade ágil',
+          detailAgileContext: 'Parte de um programa para aumentar a maturidade ágil em times de produto e entrega de uma grande cooperativa de saúde.',
+          detailAgileChallenge: 'Resistência à mudança, times distribuídos e processos legados.',
+          detailAgileRole: 'Implementei workshops, coaching e playbooks personalizados para incorporar práticas novas.',
+          detailAgileOutcome: 'Maior engajamento, previsibilidade melhorada e colaboração mais eficiente entre negócio e tecnologia.',
+          contactTitle: 'Contato', labelName: 'Nome', labelEmail: 'Email', labelMessage: 'Mensagem', labelSend: 'Enviar'
+        },
+        es: {
+          navAbout: 'Sobre', navProjects: 'Proyectos', navContact: 'Contacto',
+          heroName: 'Poline Marinho', heroTag: '44 Países | 19M Clientes | ENG • PT • ESP',
+          heroIntro: 'Experiencia sólida en productos / proyectos digitales y background como Scrum Master. Especialista en backlog, priorización y alineación de entregas con objetivos del negocio, trabajando con stakeholders, equipos de desarrollo, UX/UI y QA. Hábil en el análisis de métricas de producto y equipo. Reconocida por comunicación clara, visión de negocio, liderazgo servicial y enfoque en resultados. Experiencia multicultural con personas de 40+ países. Trayectoria incluye el mayor sistema cooperativo de salud, con 19M de clientes. Fluente en Inglés, Portugués y Español. Disponible para viajes y reubicación.',
+          aboutTitle: 'Sobre Mí', aboutP1: 'Amplia experiencia en productos digitales, estrategia de producto y entrega. Conecto objetivos de negocio con ejecución, priorizando resultados medibles y valor para el usuario. Lidero equipos cross-functional, alineo stakeholders y creo cadencias de entrega predecibles.', aboutP2: 'Experiencia en consultoría y roles internos en salud, retail y entornos SaaS. Aporto empatía, comunicación clara y enfoque en la acción a los equipos con los que trabajo.',
+          projectsTitle: 'Proyectos Destacados',
+          cardCxTitle: 'Mejora de Experiencia del Cliente', cardCxDesc: 'Rediseñé journeys y flujos, mejorando la satisfacción y adopción en plataformas digitales.',
+          cardDeliveryTitle: 'Framework de Previsibilidad de Entrega', cardDeliveryDesc: 'Implementé métricas y rutinas que aumentaron la previsibilidad, redujeron el lead time y mejoraron el compromiso del equipo.',
+          cardCommTitle: 'Estructura de Comunicación de Producto', cardCommDesc: 'Creé patrones de comunicación escalables para alinear roadmaps, decisiones y entregas entre equipos y stakeholders.',
+          cardAgileTitle: 'Soporte a la Transformación Ágil', cardAgileDesc: 'Apoyé la adopción ágil con workshops, coaching y gobernanza, aumentando la madurez y previsibilidad.',
+          // details
+          detailCxSub: 'PMCreator — producto & rediseño CX',
+          detailCxContext: 'Proyecto de consultoría para optimizar journeys digitales de clientes. El producto presentaba baja adopción en flujos clave y puntuaciones de satisfacción inconsistentes.',
+          detailCxChallenge: 'Journeys fragmentados, priorización poco clara y baja visibilidad del impacto en los KPI del negocio.',
+          detailCxRole: 'Dirigí discovery, alineación de stakeholders y priorización del backlog. Definí criterios de aceptación y métricas de éxito.',
+          detailCxOutcome: 'Rediseños de flujos que aumentaron la satisfacción del cliente en ~25% y mejoraron la adopción de funcionalidades.',
+          detailDeliverySub: 'PMCreator — métricas de flujo & rutinas',
+          detailDeliveryContext: 'Múltiples squads con prácticas mixtas y previsibilidad limitada que afectaban la confianza en el roadmap.',
+          detailDeliveryChallenge: 'Falta de métricas consistentes, WIP inestable y cadencias variables entre equipos.',
+          detailDeliveryRole: 'Diseñé dashboards de flujo, establecí límites de WIP y rutinas de refinement y planificación.',
+          detailDeliveryOutcome: 'Mayor previsibilidad, reducción del lead time (~20%) y mejor coordinación entre equipos.',
+          detailCommSub: 'PMCreator — alineamiento & gobernanza',
+          detailCommContext: 'Clientes y equipos internos desalineados sobre prioridades y alcance, causando retrabajo y retrasos.',
+          detailCommChallenge: 'Silos de información y derechos de decisión poco claros.',
+          detailCommRole: 'Creé plantillas de comunicación, patrones RACI y rituales cross-team para mejorar la transparencia.',
+          detailCommOutcome: 'Decisiones más rápidas, menos escaladas y roadmaps más claros entre stakeholders.',
+          detailAgileSub: 'Unimed — programa de madurez ágil',
+          detailAgileContext: 'Parte de un programa para aumentar la madurez ágil en equipos de producto y entrega de una gran cooperativa de salud.',
+          detailAgileChallenge: 'Resistencia al cambio, equipos distribuidos y procesos legacy.',
+          detailAgileRole: 'Implementé workshops, coaching y playbooks personalizados para incorporar nuevas prácticas.',
+          detailAgileOutcome: 'Mayor engagement, previsibilidad mejorada y colaboración más eficiente entre negocio y tecnología.',
+          contactTitle: 'Contacto', labelName: 'Nombre', labelEmail: 'Email', labelMessage: 'Mensaje', labelSend: 'Enviar'
+        }
+      };
+
+      function t(id, value){
+        var el = document.getElementById(id);
+        if(el) el.textContent = value;
+      }
+
+      function setLang(lang){
+        var L = translations[lang] || translations.en;
+        // nav
+        t('nav-about', L.navAbout);
+        t('nav-projects', L.navProjects);
+        t('nav-contact', L.navContact);
+        // hero
+        t('hero-name', L.heroName);
+        t('hero-tag', L.heroTag);
+        t('hero-intro', L.heroIntro);
+        // about
+        t('about-title', L.aboutTitle);
+        t('about-p1', L.aboutP1);
+        t('about-p2', L.aboutP2);
+        // projects
+        t('projects-title', L.projectsTitle);
+        t('card-cx-title', L.cardCxTitle);
+        t('card-cx-desc', L.cardCxDesc);
+        t('meta-cx', L.metaCx || 'PMCreator • 2023');
+        t('card-delivery-title', L.cardDeliveryTitle);
+        t('card-delivery-desc', L.cardDeliveryDesc);
+        t('meta-delivery', L.metaDelivery || 'PMCreator • 2022');
+        t('card-comm-title', L.cardCommTitle);
+        t('card-comm-desc', L.cardCommDesc);
+        t('meta-comm', L.metaComm || 'PMCreator • 2022');
+        t('card-agile-title', L.cardAgileTitle);
+        t('card-agile-desc', L.cardAgileDesc);
+        t('meta-agile', L.metaAgile || 'Unimed • 2021');
+
+        // details (full)
+        t('detail-cx-title', L.cardCxTitle);
+        t('detail-cx-sub', L.detailCxSub);
+        t('detail-cx-context', L.detailCxContext);
+        t('detail-cx-challenge', L.detailCxChallenge);
+        t('detail-cx-role', L.detailCxRole);
+        t('detail-cx-outcome', L.detailCxOutcome);
+
+        t('detail-delivery-title', L.cardDeliveryTitle);
+        t('detail-delivery-sub', L.detailDeliverySub);
+        t('detail-delivery-context', L.detailDeliveryContext);
+        t('detail-delivery-challenge', L.detailDeliveryChallenge);
+        t('detail-delivery-role', L.detailDeliveryRole);
+        t('detail-delivery-outcome', L.detailDeliveryOutcome);
+
+        t('detail-comm-title', L.cardCommTitle);
+        t('detail-comm-sub', L.detailCommSub);
+        t('detail-comm-context', L.detailCommContext);
+        t('detail-comm-challenge', L.detailCommChallenge);
+        t('detail-comm-role', L.detailCommRole);
+        t('detail-comm-outcome', L.detailCommOutcome);
+
+        t('detail-agile-title', L.cardAgileTitle);
+        t('detail-agile-sub', L.detailAgileSub);
+        t('detail-agile-context', L.detailAgileContext);
+        t('detail-agile-challenge', L.detailAgileChallenge);
+        t('detail-agile-role', L.detailAgileRole);
+        t('detail-agile-outcome', L.detailAgileOutcome);
+
+        // contact
+        t('contact-title', L.contactTitle);
+        t('label-name', L.labelName);
+        t('label-email', L.labelEmail);
+        t('label-message', L.labelMessage);
+        t('label-send', L.labelSend);
+
+        // persist
+        try{localStorage.setItem('poline_lang', lang)}catch(e){}
+        return true;
+      }
+
+      document.addEventListener('DOMContentLoaded',function(){
+        document.getElementById('lang-en').addEventListener('click',function(e){e.preventDefault();setLang('en')});
+        document.getElementById('lang-pt').addEventListener('click',function(e){e.preventDefault();setLang('pt')});
+        document.getElementById('lang-es').addEventListener('click',function(e){e.preventDefault();setLang('es')});
+        // load saved lang or default
+        var saved = (function(){try{return localStorage.getItem('poline_lang')}catch(e){return null}})() || 'en';
+        setLang(saved);
+      });
+    })();
+  </script>
+</body>
+</html>
